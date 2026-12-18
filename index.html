@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Finanças"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#1f3a5f">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<title>Controle Financeiro</title>
+<style>
+:root{--bg:#f4f6fa;--card:#fff;--tx:#1d2733;--mut:#7a8594;--bd:#e3e8ef;--navy:#1f3a5f;--R:#2a9d8f;--F:#e76f51;--V:#e9a820;--I:#457b9d}
+@media(prefers-color-scheme:dark){:root{--bg:#10151c;--card:#1a222d;--tx:#eef2f7;--mut:#8f9bab;--bd:#2a3442}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px -apple-system,system-ui,sans-serif;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+header{background:var(--navy);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 16px 14px;font-weight:700;font-size:18px;position:sticky;top:0;z-index:5}
+main{padding:14px;max-width:640px;margin:auto}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin-bottom:12px}
+h3{margin:0 0 10px;font-size:15px}
+nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--bd);display:flex;padding-bottom:env(safe-area-inset-bottom);z-index:6}
+nav button{flex:1;background:none;border:0;padding:10px 0 8px;font-size:11px;color:var(--mut)}
+nav button span{display:block;font-size:22px}nav button.on{color:var(--R);font-weight:700}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.seg button{padding:12px 6px;border:2px solid var(--bd);border-radius:12px;background:var(--card);color:var(--tx);font-size:14px;font-weight:600}
+label{display:block;font-size:12px;color:var(--mut);margin:10px 0 4px}
+input,select{width:100%;font-size:16px;padding:12px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx)}
+input.big{font-size:30px;font-weight:700;text-align:center}
+.btn{width:100%;padding:14px;border:0;border-radius:12px;background:var(--R);color:#fff;font-size:17px;font-weight:700;margin-top:14px}
+.btn.sec{background:var(--navy)}.btn.red{background:#c0392b}.btn.ghost{background:var(--bg);color:var(--tx);border:1px solid var(--bd)}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.kpi{border-radius:14px;padding:12px;color:#fff}.kpi small{opacity:.9;font-size:12px}.kpi b{display:block;font-size:19px;margin-top:2px}
+.row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--bd)}.row:last-child{border:0}
+.dot{width:10px;height:10px;border-radius:50%;flex:none}.grow{flex:1;min-width:0}.grow div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mut{color:var(--mut);font-size:12px}.val{font-weight:700;white-space:nowrap}
+.mon{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.mon button{background:var(--card);border:1px solid var(--bd);border-radius:10px;font-size:20px;padding:6px 16px;color:var(--tx)}.mon b{font-size:17px}
+.bar{height:8px;border-radius:4px;background:var(--bd);margin-top:4px;overflow:hidden}.bar i{display:block;height:100%}
+canvas{width:100%;display:block}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(92px + env(safe-area-inset-bottom));background:#222;color:#fff;padding:10px 18px;border-radius:20px;opacity:0;transition:.25s;z-index:20;pointer-events:none}.toast.on{opacity:1}
+.tag{display:inline-block;padding:6px 10px;border-radius:16px;background:var(--bg);border:1px solid var(--bd);margin:3px;font-size:13px}.tag u{text-decoration:none;color:#c0392b;margin-left:6px}
+.neg{color:#d64545}.pos{color:var(--R)}
+</style></head><body>
+<header id="hd">Controle Financeiro</header><main id="view"></main>
+<nav id="nav"></nav><div class="toast" id="toast"></div>
+<script src="xlsx.js"></script><script src="app.js"></script>
+</body></html>
