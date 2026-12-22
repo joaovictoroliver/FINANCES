@@ -4,6 +4,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Finanças"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#232b63">
+<link rel="icon" type="image/svg+xml" href="icons/icon.svg">
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <title>Controle Financeiro</title>
 <link rel="stylesheet" crossorigin="anonymous" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700;800&display=swap">
@@ -67,13 +68,15 @@ header{border-radius:0;background:var(--bg);color:var(--tx);padding:24px 32px 8p
 main{max-width:1100px;padding:16px 32px}
 nav{top:0;bottom:0;left:0;right:auto;width:232px;margin:0;border-radius:0;flex-direction:column;justify-content:flex-start;gap:4px;padding:92px 12px 12px;box-shadow:none;border-right:1px solid var(--bd)}
 nav button,nav .side{display:flex;flex:none;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;font-size:15px;text-align:left}nav button span{margin:0}
-#gear:only-child{display:none}
 .fab{left:14px;right:auto;top:18px;bottom:auto;width:204px;height:52px;border-radius:12px;font-size:28px;display:flex;align-items:center;justify-content:center;gap:8px}.fab:after{content:"Novo lançamento";font-size:15px;font-weight:700}
 .toast{bottom:32px}
 #view{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;align-items:start}#view.list{grid-template-columns:340px 1fr}
 #view>.mon,#view>.seg,#view>.hero,#view>div.mut{grid-column:1/-1}#view>*{min-width:0}
 .ov{align-items:center}.sheet,.dlg{max-width:520px;border-radius:20px}
 }
+.fab.away{transform:translateY(160px)}.fab{transition:transform .25s}
+@media(max-width:360px){main{padding:12px}.hero .num{font-size:30px!important}.kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.kpi{padding:10px}.kpi b{font-size:16px}nav{left:4px;right:4px}nav button{font-size:11px;min-width:0}nav button span{width:34px}}
+#ht{display:flex;align-items:center;gap:10px}#ht:before{content:"";width:32px;height:32px;background:url(icons/icon.svg) center/contain}
 </style></head><body>
 <header><span id="ht">Controle Financeiro</span><button id="gear" onclick="gear()">⚙️</button></header><main id="view"></main>
 <button class="fab" id="fab" onclick="quickAdd()" aria-label="Novo lançamento">+</button><nav id="nav"></nav><div class="toast" id="toast"></div>
