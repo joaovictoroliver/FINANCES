@@ -6,6 +6,7 @@
 <meta name="theme-color" content="#232b63">
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <title>Controle Financeiro</title>
+<link rel="stylesheet" crossorigin="anonymous" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700;800&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:#eef1f8;--card:#fff;--tx:#141b2d;--mut:#667089;--bd:#e4e8f2;--navy:#232b63;--accent:#4453c9;--R:#0f8a6c;--F:#d1495b;--V:#a86400;--I:#3b6fd4;--sh:0 8px 24px -12px rgba(30,40,90,.22);--e:cubic-bezier(.2,.8,.2,1)}
 @media(prefers-color-scheme:dark){:root{--bg:#0d111c;--card:#181e2e;--tx:#eef1fa;--mut:#98a2bd;--bd:#2a3248;--accent:#98a5ff;--sh:none}}
@@ -48,6 +49,31 @@ canvas{width:100%;display:block}.tag{display:inline-block;padding:7px 12px;borde
 .anim .bar i{animation:grow .7s var(--e) both}.anim canvas{animation:spin .7s var(--e) both}
 @keyframes in{from{opacity:0;transform:translateX(var(--dx))}}@keyframes up{from{transform:translateY(100%)}}@keyframes fade{from{opacity:0}}@keyframes pop{50%{transform:scale(1.15)}}@keyframes grow{from{transform:scaleX(0)}}@keyframes spin{from{opacity:0;transform:scale(.9)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+:root{--navy:#2b3a8c;--accent:#2b3a8c;--R:#14795c;--F:#b23a48;--V:#8a5a00;--I:#0f6e8c}
+@media(prefers-color-scheme:dark){:root{--accent:#a8b4ff;--R:#5fd0a8;--F:#ff8f9b;--V:#e8b45a;--I:#62c3e0}.btn[style],.chkb.on{color:#0d111c}}
+body{font-family:"Public Sans",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.mut,.kpi small,nav button,label{font-size:13px}
+.card{border-radius:16px;box-shadow:none;border:1px solid var(--bd)}.kpi{border-radius:12px;box-shadow:none;border:1px solid var(--bd)}
+.hero{background:var(--card);color:var(--tx);text-align:left!important}.hero .mut{color:var(--mut)}.hero .num{color:inherit}.hero .num.pos{color:var(--R)}.hero .num.neg{color:var(--F)}
+.regua{display:flex;gap:3px;height:22px;margin:18px 0 12px;border-radius:6px;overflow:hidden}.regua i{min-width:4px}.anim .regua{animation:grow .8s var(--e) both;transform-origin:left}
+.leg{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px}.leg em{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+.err{color:var(--F);font-size:13px;margin-top:6px}.btn.red{background:none;color:var(--F)!important;margin-top:24px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+nav .side{display:none}
+@media(min-width:900px){
+body{padding:0 0 40px 232px}
+header{border-radius:0;background:var(--bg);color:var(--tx);padding:24px 32px 8px}#gear{display:none}
+main{max-width:1100px;padding:16px 32px}
+nav{top:0;bottom:0;left:0;right:auto;width:232px;margin:0;border-radius:0;flex-direction:column;justify-content:flex-start;gap:4px;padding:92px 12px 12px;box-shadow:none;border-right:1px solid var(--bd)}
+nav button,nav .side{display:flex;flex:none;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;font-size:15px;text-align:left}nav button span{margin:0}
+#gear:only-child{display:none}
+.fab{left:14px;right:auto;top:18px;bottom:auto;width:204px;height:52px;border-radius:12px;font-size:28px;display:flex;align-items:center;justify-content:center;gap:8px}.fab:after{content:"Novo lançamento";font-size:15px;font-weight:700}
+.toast{bottom:32px}
+#view{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;align-items:start}#view.list{grid-template-columns:340px 1fr}
+#view>.mon,#view>.seg,#view>.hero,#view>div.mut{grid-column:1/-1}#view>*{min-width:0}
+.ov{align-items:center}.sheet,.dlg{max-width:520px;border-radius:20px}
+}
 </style></head><body>
 <header><span id="ht">Controle Financeiro</span><button id="gear" onclick="gear()">⚙️</button></header><main id="view"></main>
 <button class="fab" id="fab" onclick="quickAdd()" aria-label="Novo lançamento">+</button><nav id="nav"></nav><div class="toast" id="toast"></div>
